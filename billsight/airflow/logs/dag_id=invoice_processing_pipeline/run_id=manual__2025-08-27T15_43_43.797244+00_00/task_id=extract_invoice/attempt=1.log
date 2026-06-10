@@ -1,0 +1,44 @@
+[2025-08-27T15:44:23.908+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-27T15:44:23.929+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T15:43:43.797244+00:00 [queued]>
+[2025-08-27T15:44:23.936+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T15:43:43.797244+00:00 [queued]>
+[2025-08-27T15:44:23.936+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-08-27T15:44:23.954+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): extract_invoice> on 2025-08-27 15:43:43.797244+00:00
+[2025-08-27T15:44:23.960+0000] {standard_task_runner.py:64} INFO - Started process 32502 to run task
+[2025-08-27T15:44:23.967+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'invoice_processing_pipeline', 'extract_invoice', 'manual__2025-08-27T15:43:43.797244+00:00', '--job-id', '145', '--raw', '--subdir', 'DAGS_FOLDER/invoice_pipeline_dag.py', '--cfg-path', '/tmp/tmpyfl8haut']
+[2025-08-27T15:44:23.971+0000] {standard_task_runner.py:91} INFO - Job 145: Subtask extract_invoice
+[2025-08-27T15:44:24.031+0000] {task_command.py:426} INFO - Running <TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T15:43:43.797244+00:00 [running]> on host Sonic.localdomain
+[2025-08-27T15:44:24.123+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sailesh' AIRFLOW_CTX_DAG_ID='invoice_processing_pipeline' AIRFLOW_CTX_TASK_ID='extract_invoice' AIRFLOW_CTX_EXECUTION_DATE='2025-08-27T15:43:43.797244+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-08-27T15:43:43.797244+00:00'
+[2025-08-27T15:44:24.125+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-27T15:44:24.141+0000] {logging_mixin.py:188} INFO - 📄 DAG received file_id: 1sgwZum58F0AL4KhQp3oCq6rClwSOACCS
+[2025-08-27T15:44:24.141+0000] {logging_mixin.py:188} INFO - 🌐 Public URL passed to Gemini: https://drive.google.com/uc?id=1sgwZum58F0AL4KhQp3oCq6rClwSOACCS
+[2025-08-27T15:44:24.142+0000] {logging_mixin.py:188} INFO - 📥 Fetching file: 1sgwZum58F0AL4KhQp3oCq6rClwSOACCS
+[2025-08-27T15:44:24.147+0000] {__init__.py:49} INFO - file_cache is only supported with oauth2client<4.0.0
+[2025-08-27T15:44:24.730+0000] {logging_mixin.py:188} INFO - 📄 Invoice file name: Bill-example.png
+[2025-08-27T15:44:25.637+0000] {logging_mixin.py:188} INFO - 🔗 Public URL: https://drive.google.com/uc?id=1sgwZum58F0AL4KhQp3oCq6rClwSOACCS
+[2025-08-27T15:44:39.530+0000] {logging_mixin.py:188} INFO - ❌ Gemini request failed: 
+  No API_KEY or ADC found. Please either:
+    - Set the `GOOGLE_API_KEY` environment variable.
+    - Manually pass the key with `genai.configure(api_key=my_api_key)`.
+    - Or set up Application Default Credentials, see https://ai.google.dev/gemini-api/docs/oauth for more information.
+[2025-08-27T15:44:39.531+0000] {logging_mixin.py:188} INFO - 📤 Gemini Parsed Output: {'error': 'Gemini request failed'}
+[2025-08-27T15:44:39.531+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-27T15:44:39.531+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/sailesh/billsight-env/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/sailesh/billsight-env/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/sailesh/billsight-env/lib/python3.10/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/sailesh/billsight-env/lib/python3.10/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+  File "/home/sailesh/billsight-env/lib/python3.10/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/home/sailesh/projects/billsight/airflow/dags/invoice_pipeline_dag.py", line 55, in extract_invoice
+    raise ValueError("❌ Gemini failed to parse invoice.")
+ValueError: ❌ Gemini failed to parse invoice.
+[2025-08-27T15:44:39.539+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=invoice_processing_pipeline, task_id=extract_invoice, run_id=manual__2025-08-27T15:43:43.797244+00:00, execution_date=20250827T154343, start_date=20250827T154423, end_date=20250827T154439
+[2025-08-27T15:44:39.554+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 145 for task extract_invoice (❌ Gemini failed to parse invoice.; 32502)
+[2025-08-27T15:44:39.571+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-08-27T15:44:39.588+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-27T15:44:39.588+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

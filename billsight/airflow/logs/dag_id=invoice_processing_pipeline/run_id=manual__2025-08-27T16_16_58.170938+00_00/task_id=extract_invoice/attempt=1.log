@@ -1,0 +1,33 @@
+[2025-08-27T16:17:01.560+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-27T16:17:01.579+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T16:16:58.170938+00:00 [queued]>
+[2025-08-27T16:17:01.587+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T16:16:58.170938+00:00 [queued]>
+[2025-08-27T16:17:01.587+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-08-27T16:17:01.605+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): extract_invoice> on 2025-08-27 16:16:58.170938+00:00
+[2025-08-27T16:17:01.611+0000] {standard_task_runner.py:64} INFO - Started process 41803 to run task
+[2025-08-27T16:17:01.618+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'invoice_processing_pipeline', 'extract_invoice', 'manual__2025-08-27T16:16:58.170938+00:00', '--job-id', '158', '--raw', '--subdir', 'DAGS_FOLDER/invoice_pipeline_dag.py', '--cfg-path', '/tmp/tmpipvvc499']
+[2025-08-27T16:17:01.621+0000] {standard_task_runner.py:91} INFO - Job 158: Subtask extract_invoice
+[2025-08-27T16:17:01.679+0000] {task_command.py:426} INFO - Running <TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T16:16:58.170938+00:00 [running]> on host Sonic.localdomain
+[2025-08-27T16:17:01.769+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sailesh' AIRFLOW_CTX_DAG_ID='invoice_processing_pipeline' AIRFLOW_CTX_TASK_ID='extract_invoice' AIRFLOW_CTX_EXECUTION_DATE='2025-08-27T16:16:58.170938+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-08-27T16:16:58.170938+00:00'
+[2025-08-27T16:17:01.770+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-27T16:17:01.787+0000] {logging_mixin.py:188} INFO - 📄 DAG received file_id: 1Vig4xihzf4OUSkqkmux8ZcaTJUxI6mny
+[2025-08-27T16:17:01.787+0000] {logging_mixin.py:188} INFO - 🌐 Public URL passed to Gemini: https://drive.google.com/uc?id=1Vig4xihzf4OUSkqkmux8ZcaTJUxI6mny
+[2025-08-27T16:17:01.787+0000] {logging_mixin.py:188} INFO - 📥 Fetching file: 1Vig4xihzf4OUSkqkmux8ZcaTJUxI6mny
+[2025-08-27T16:17:01.792+0000] {__init__.py:49} INFO - file_cache is only supported with oauth2client<4.0.0
+[2025-08-27T16:17:02.285+0000] {logging_mixin.py:188} INFO - 📄 Invoice file name: Bill-example.png
+[2025-08-27T16:17:03.287+0000] {logging_mixin.py:188} INFO - 🔗 Public URL: https://drive.google.com/uc?id=1Vig4xihzf4OUSkqkmux8ZcaTJUxI6mny
+[2025-08-27T16:17:10.239+0000] {logging_mixin.py:188} INFO - 🧠 Gemini Raw Response:
+[2025-08-27T16:17:10.239+0000] {logging_mixin.py:188} INFO - ```json
+{
+  "vendor": "WALL-MART-SUPERSTORE",
+  "amount": 27.27,
+  "invoice_date": "2020-10-17"
+}
+```
+[2025-08-27T16:17:10.240+0000] {logging_mixin.py:188} INFO - ✅ Parsed JSON: {'vendor': 'WALL-MART-SUPERSTORE', 'amount': 27.27, 'invoice_date': '2020-10-17'}
+[2025-08-27T16:17:10.242+0000] {logging_mixin.py:188} INFO - 📤 Gemini Parsed Output: {'vendor': 'WALL-MART-SUPERSTORE', 'amount': 27.27, 'invoice_date': '2020-10-17'}
+[2025-08-27T16:17:10.243+0000] {python.py:237} INFO - Done. Returned value was: {'vendor': 'WALL-MART-SUPERSTORE', 'amount': 27.27, 'invoice_date': '2020-10-17'}
+[2025-08-27T16:17:10.244+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-27T16:17:10.270+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=invoice_processing_pipeline, task_id=extract_invoice, run_id=manual__2025-08-27T16:16:58.170938+00:00, execution_date=20250827T161658, start_date=20250827T161701, end_date=20250827T161710
+[2025-08-27T16:17:10.340+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-08-27T16:17:10.356+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-08-27T16:17:10.361+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

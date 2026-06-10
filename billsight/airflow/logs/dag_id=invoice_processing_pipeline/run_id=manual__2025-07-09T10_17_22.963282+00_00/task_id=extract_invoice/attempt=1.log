@@ -1,0 +1,33 @@
+[2025-07-09T10:17:24.881+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-07-09T10:17:24.895+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-07-09T10:17:22.963282+00:00 [queued]>
+[2025-07-09T10:17:24.901+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-07-09T10:17:22.963282+00:00 [queued]>
+[2025-07-09T10:17:24.901+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-07-09T10:17:24.916+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): extract_invoice> on 2025-07-09 10:17:22.963282+00:00
+[2025-07-09T10:17:24.920+0000] {standard_task_runner.py:64} INFO - Started process 61985 to run task
+[2025-07-09T10:17:24.924+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'invoice_processing_pipeline', 'extract_invoice', 'manual__2025-07-09T10:17:22.963282+00:00', '--job-id', '133', '--raw', '--subdir', 'DAGS_FOLDER/invoice_pipeline_dag.py', '--cfg-path', '/tmp/tmpfrvedyj1']
+[2025-07-09T10:17:24.926+0000] {standard_task_runner.py:91} INFO - Job 133: Subtask extract_invoice
+[2025-07-09T10:17:24.971+0000] {task_command.py:426} INFO - Running <TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-07-09T10:17:22.963282+00:00 [running]> on host Sonic.localdomain
+[2025-07-09T10:17:25.032+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sailesh' AIRFLOW_CTX_DAG_ID='invoice_processing_pipeline' AIRFLOW_CTX_TASK_ID='extract_invoice' AIRFLOW_CTX_EXECUTION_DATE='2025-07-09T10:17:22.963282+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-09T10:17:22.963282+00:00'
+[2025-07-09T10:17:25.033+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-07-09T10:17:25.047+0000] {logging_mixin.py:188} INFO - 📄 DAG received file_id: 1fu6PMMbg8X4R_pStN22tZqgMaYxYfhHW
+[2025-07-09T10:17:25.047+0000] {logging_mixin.py:188} INFO - 🌐 Public URL passed to Gemini: https://drive.google.com/uc?id=1fu6PMMbg8X4R_pStN22tZqgMaYxYfhHW
+[2025-07-09T10:17:25.047+0000] {logging_mixin.py:188} INFO - 📥 Fetching file: 1fu6PMMbg8X4R_pStN22tZqgMaYxYfhHW
+[2025-07-09T10:17:25.051+0000] {__init__.py:49} INFO - file_cache is only supported with oauth2client<4.0.0
+[2025-07-09T10:17:25.536+0000] {logging_mixin.py:188} INFO - 📄 Invoice file name: X00016469620.jpg
+[2025-07-09T10:17:26.467+0000] {logging_mixin.py:188} INFO - 🔗 Public URL: https://drive.google.com/uc?id=1fu6PMMbg8X4R_pStN22tZqgMaYxYfhHW
+[2025-07-09T10:17:32.136+0000] {logging_mixin.py:188} INFO - 🧠 Gemini Raw Response:
+[2025-07-09T10:17:32.136+0000] {logging_mixin.py:188} INFO - ```json
+{
+  "vendor": "Acme Corp",
+  "amount": 123.45,
+  "invoice_date": "2024-03-08"
+}
+```
+[2025-07-09T10:17:32.137+0000] {logging_mixin.py:188} INFO - ✅ Parsed JSON: {'vendor': 'Acme Corp', 'amount': 123.45, 'invoice_date': '2024-03-08'}
+[2025-07-09T10:17:32.137+0000] {logging_mixin.py:188} INFO - 📤 Gemini Parsed Output: {'vendor': 'Acme Corp', 'amount': 123.45, 'invoice_date': '2024-03-08'}
+[2025-07-09T10:17:32.137+0000] {python.py:237} INFO - Done. Returned value was: {'vendor': 'Acme Corp', 'amount': 123.45, 'invoice_date': '2024-03-08'}
+[2025-07-09T10:17:32.137+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-07-09T10:17:32.157+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=invoice_processing_pipeline, task_id=extract_invoice, run_id=manual__2025-07-09T10:17:22.963282+00:00, execution_date=20250709T101722, start_date=20250709T101724, end_date=20250709T101732
+[2025-07-09T10:17:32.188+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-07-09T10:17:32.197+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-07-09T10:17:32.200+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

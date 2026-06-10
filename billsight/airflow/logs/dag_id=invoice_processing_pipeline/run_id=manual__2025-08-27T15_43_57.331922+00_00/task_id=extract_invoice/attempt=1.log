@@ -1,0 +1,3 @@
+[2025-08-27T15:45:20.754+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-27T15:45:20.770+0000] {taskinstance.py:2066} INFO - Dependencies not met for <TaskInstance: invoice_processing_pipeline.extract_invoice manual__2025-08-27T15:43:57.331922+00:00 [skipped]>, dependency 'Task Instance State' FAILED: Task is in the 'skipped' state.
+[2025-08-27T15:45:20.777+0000] {local_task_job_runner.py:163} INFO - Task is not able to be run
